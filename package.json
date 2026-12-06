@@ -1,0 +1,32 @@
+{
+  "name": "figma2web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Convert Figma designs into complete multi-page HTML websites",
+  "workspaces": [
+    "apps/web",
+    "apps/server",
+    "packages/design-schema",
+    "packages/conversion-engine",
+    "figma-plugin"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "dev": "npm run build:packages && concurrently -k \"npm run dev:server\" \"npm run dev:web\"",
+    "dev:server": "npm run dev --workspace=apps/server",
+    "dev:web": "npm run dev --workspace=apps/web",
+    "build": "npm run build --workspace=@figma2web/design-schema && npm run build --workspace=@figma2web/conversion-engine && npm run build --workspace=apps/server && npm run build --workspace=apps/web && npm run build --workspace=figma2web-plugin",
+    "build:packages": "npm run build --workspace=@figma2web/design-schema && npm run build --workspace=@figma2web/conversion-engine",
+    "test": "npm run build:packages && vitest run",
+    "test:unit": "vitest run tests/unit",
+    "start": "npm run start --workspace=apps/server"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8",
+    "concurrently": "^9.1.2"
+  }
+}

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+.env
+*.log
+data/
+storage/
+tmp/
+*.zip
+!tests/fixtures/*.zip
+.DS_Store
+coverage/
+playwright-report/
+test-results/

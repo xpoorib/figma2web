@@ -1,0 +1,4 @@
+import JSZip from 'jszip';
+const status = document.getElementById('status')!;
+(document.getElementById('export') as HTMLButtonElement).onclick = () => { status.textContent='Exporting…'; parent.postMessage({pluginMessage:{type:'export',mode:(document.getElementById('mode') as HTMLSelectElement).value}}, '*'); };
+onmessage = async (event) => { const m=event.data.pluginMessage; if (!m) return; if(m.type==='progress'||m.type==='error') status.textContent=m.text; if(m.type==='done') { const zip=new JSZip(); zip.file('manifest.json',JSON.stringify(m.manifest,null,2)); zip.file('design.json',JSON.stringify(m.doc,null,2)); for(const f of m.files) zip.file(f.path,f.bytes); const blob=await zip.generateAsync({type:'blob'}); const a=document.getElementById('download') as HTMLAnchorElement; a.href=URL.createObjectURL(blob); a.download='figma2web-export.zip'; a.hidden=false; status.textContent=`Export ready. ${m.doc.warnings.length} warning(s).`; } };

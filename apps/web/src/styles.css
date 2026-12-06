@@ -1,0 +1,40 @@
+:root{--bg:#f8fafc;--panel:#fff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--accent:#2563eb;--accent2:#1d4ed8;--ok:#16a34a;--warn:#d97706;--err:#dc2626}
+[data-theme="dark"]{--bg:#0b1220;--panel:#111c30;--text:#e2e8f0;--muted:#94a3b8;--border:#1e293b;--accent:#3b82f6;--accent2:#2563eb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:240px;background:var(--panel);border-right:1px solid var(--border);padding:20px 12px;display:flex;flex-direction:column;gap:8px;position:sticky;top:0;height:100vh}
+.brand{font-size:22px;font-weight:800;padding:4px 8px 16px}.brand span{color:var(--accent)}
+.sidebar nav{display:flex;flex-direction:column;gap:2px;flex:1}
+.sidebar nav button,.theme-btn{text-align:left;background:none;border:none;padding:10px 12px;border-radius:8px;cursor:pointer;color:var(--text);font-size:14px}
+.sidebar nav button:hover,.theme-btn:hover{background:var(--bg)}
+.sidebar nav button.active{background:var(--accent);color:#fff;font-weight:600}
+.content{flex:1;padding:28px;max-width:1200px;margin:0 auto;width:100%}
+h1{font-size:26px;margin-bottom:4px}h2{font-size:18px;margin:20px 0 8px}.sub{color:var(--muted);margin-bottom:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:16px 0}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px}
+.card .num{font-size:30px;font-weight:800}.card .lbl{color:var(--muted);font-size:13px}
+.btn{background:var(--accent);color:#fff;border:none;padding:10px 18px;border-radius:8px;cursor:pointer;font-weight:600;font-size:14px}
+.btn:hover{background:var(--accent2)}.btn.secondary{background:var(--panel);color:var(--text);border:1px solid var(--border)}
+.btn.danger{background:var(--err)}.btn:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{background:var(--panel);border:1px solid var(--border);color:var(--text);padding:10px 12px;border-radius:8px;font-size:14px;width:100%}
+label{font-size:13px;font-weight:600;display:block;margin:12px 0 4px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);font-size:14px}
+th{color:var(--muted);font-size:12px;text-transform:uppercase}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600}
+.badge.success{background:#dcfce7;color:#166534}.badge.failed{background:#fee2e2;color:#991b1b}.badge.partial{background:#fef3c7;color:#92400e}.badge.created,.badge.imported{background:#dbeafe;color:#1e40af}
+.alert{padding:12px 16px;border-radius:8px;margin:12px 0;font-size:14px}
+.alert.error{background:#fee2e2;color:#991b1b}.alert.warn{background:#fef3c7;color:#92400e}.alert.ok{background:#dcfce7;color:#166534}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:800px){.layout{flex-direction:column}.sidebar{width:100%;height:auto;position:static}.grid2{grid-template-columns:1fr}}
+.tabs{display:flex;gap:8px;margin:16px 0}.tabs button{padding:10px 16px;border-radius:8px;border:1px solid var(--border);background:var(--panel);cursor:pointer;color:var(--text)}
+.tabs button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.viewport-bar{display:flex;gap:8px;align-items:center;margin:12px 0;flex-wrap:wrap}
+.viewport-bar button{padding:6px 12px;border-radius:6px;border:1px solid var(--border);background:var(--panel);cursor:pointer;color:var(--text)}
+.viewport-bar button.active{background:var(--accent);color:#fff}
+.preview-frame{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#fff;margin:0 auto;transition:width .2s}
+.preview-frame iframe{width:100%;height:70vh;border:none;display:block}
+pre{background:var(--panel);border:1px solid var(--border);padding:16px;border-radius:8px;overflow:auto;font-size:13px}
+code{background:var(--bg);padding:2px 6px;border-radius:4px}
+.docs p{margin:8px 0}.docs li{margin:4px 0 4px 20px}
